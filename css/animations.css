@@ -1,0 +1,76 @@
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px var(--accent-color); }
+    50% { box-shadow: 0 0 20px var(--accent-glow); }
+    100% { box-shadow: 0 0 5px var(--accent-color); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.fade-in { animation: fadeIn 0.8s forwards ease-out; }
+.slide-up { animation: slideUp 0.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.scale-up { animation: scaleUp 0.6s forwards ease-out; }
+
+/* Podium Sequence Classes */
+.podium-active .podium-place {
+    animation-fill-mode: forwards;
+}
+
+.podium-active .podium-place.rank-3-placeholder {
+    animation: slideUp 0.8s 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.podium-active .podium-place.rank-2-placeholder {
+    animation: slideUp 0.8s 1.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.podium-active .podium-place.rank-1-placeholder {
+    animation: slideUp 1s 2.6s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.spotlight-on {
+    animation: fadeIn 2s 0.5s forwards;
+}
+
+/* Correct/Wrong Answer Animations */
+.correct-flash {
+    animation: correctAnim 0.5s ease-out;
+}
+
+.wrong-flash {
+    animation: wrongAnim 0.5s ease-out;
+}
+
+@keyframes correctAnim {
+    0% { background: rgba(0, 255, 0, 0); }
+    50% { background: rgba(0, 255, 0, 0.3); }
+    100% { background: rgba(0, 255, 0, 0); }
+}
+
+@keyframes wrongAnim {
+    0% { background: rgba(255, 0, 0, 0); }
+    50% { background: rgba(255, 0, 0, 0.3); }
+    100% { background: rgba(255, 0, 0, 0); }
+}
+
+/* Count Up Effect */
+.count-up {
+    font-variant-numeric: tabular-nums;
+}
